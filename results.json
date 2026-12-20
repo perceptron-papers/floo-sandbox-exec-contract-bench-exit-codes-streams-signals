@@ -1,0 +1,146 @@
+{
+  "org": "floo-org",
+  "app": "burst-bench",
+  "size": "small",
+  "keep_warm_s": 0,
+  "cases": [
+    {
+      "case": "ok",
+      "wall_s": 4.335,
+      "cli_exit_code": 0,
+      "json_keys": [
+        "exit_code",
+        "stderr",
+        "stdout",
+        "timed_out",
+        "truncated"
+      ],
+      "json_exit_code": 0,
+      "stdout_len": 7,
+      "stderr_len": 7,
+      "stdout_head": "OUT-ok\n",
+      "stderr_head": "ERR-ok\n",
+      "stdout_sha256": "fbe3158987aca4f4",
+      "error_field": null
+    },
+    {
+      "case": "fail42",
+      "wall_s": 2.567,
+      "cli_exit_code": 42,
+      "json_keys": [
+        "exit_code",
+        "stderr",
+        "stdout",
+        "timed_out",
+        "truncated"
+      ],
+      "json_exit_code": 42,
+      "stdout_len": 7,
+      "stderr_len": 7,
+      "stdout_head": "OUT-42\n",
+      "stderr_head": "ERR-42\n",
+      "stdout_sha256": "710d9787d4617195",
+      "error_field": {
+        "code": "SANDBOX_COMMAND_FAILED",
+        "message": "The command exited with 42.",
+        "suggestion": "Read stderr in data. A file the command was writing may be empty or missing."
+      }
+    },
+    {
+      "case": "missing",
+      "wall_s": 0.976,
+      "cli_exit_code": 127,
+      "json_keys": [
+        "exit_code",
+        "stderr",
+        "stdout",
+        "timed_out",
+        "truncated"
+      ],
+      "json_exit_code": 127,
+      "stdout_len": 0,
+      "stderr_len": 43,
+      "stdout_head": "",
+      "stderr_head": "sh: 1: exec: /no/such/binary-pp: not found\n",
+      "stdout_sha256": "e3b0c44298fc1c14",
+      "error_field": {
+        "code": "SANDBOX_COMMAND_FAILED",
+        "message": "The command exited with 127.",
+        "suggestion": "Read stderr in data. A file the command was writing may be empty or missing."
+      }
+    },
+    {
+      "case": "syntax",
+      "wall_s": 0.921,
+      "cli_exit_code": 1,
+      "json_keys": [
+        "exit_code",
+        "stderr",
+        "stdout",
+        "timed_out",
+        "truncated"
+      ],
+      "json_exit_code": 1,
+      "stdout_len": 0,
+      "stderr_len": 88,
+      "stdout_head": "",
+      "stderr_head": "  File \"<string>\", line 1\n    def broken(:\n               ^\nSyntaxError: invalid syntax\n",
+      "stdout_sha256": "e3b0c44298fc1c14",
+      "error_field": {
+        "code": "SANDBOX_COMMAND_FAILED",
+        "message": "The command exited with 1.",
+        "suggestion": "Read stderr in data. A file the command was writing may be empty or missing."
+      }
+    },
+    {
+      "case": "signal",
+      "wall_s": 1.054,
+      "cli_exit_code": 143,
+      "json_keys": [
+        "exit_code",
+        "stderr",
+        "stdout",
+        "timed_out",
+        "truncated"
+      ],
+      "json_exit_code": 143,
+      "stdout_len": 14,
+      "stderr_len": 0,
+      "stdout_head": "before-signal\n",
+      "stderr_head": "",
+      "stdout_sha256": "828802b368b866a8",
+      "error_field": {
+        "code": "SANDBOX_COMMAND_FAILED",
+        "message": "The command exited with 143.",
+        "suggestion": "Read stderr in data. A file the command was writing may be empty or missing."
+      }
+    },
+    {
+      "case": "big",
+      "wall_s": 1.261,
+      "cli_exit_code": 0,
+      "json_keys": [
+        "exit_code",
+        "stderr",
+        "stdout",
+        "timed_out",
+        "truncated"
+      ],
+      "json_exit_code": 0,
+      "stdout_len": 200000,
+      "stderr_len": 0,
+      "stdout_head": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "stderr_head": "",
+      "stdout_sha256": "91e3faafd322bcdf",
+      "error_field": null
+    }
+  ],
+  "create_wall_s": 1.171,
+  "terminate_wall_s": 1.042,
+  "terminate_rc": 0,
+  "final_list_count": 0,
+  "exec_wall_total_s": 11.114,
+  "modeled_cost_usd": 0.000162,
+  "big_expected_len": 200000,
+  "big_expected_sha256_16": "91e3faafd322bcdf"
+}
